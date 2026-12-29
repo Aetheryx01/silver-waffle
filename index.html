@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A learning portfolio from a Computer Science and Business Systems engineering student.">
+  <meta name="theme-color" content="#10131d">
+  <title>CSBS Student — Engineering Portfolio</title>
+  <style>
+    /* =========================================================
+       QUICK CUSTOMISATION
+       1. Change the accent colours in :root.
+       2. Update the visible profile copy in the HTML sections.
+       3. Add only verified links to the social/contact area.
+       ========================================================= */
+    :root {
+      color-scheme: dark;
+      --bg: #10131d;
+      --surface: #171c29;
+      --surface-2: #1d2433;
+      --text: #f1f4fb;
+      --muted: #a5afc2;
+      --line: rgba(190, 205, 230, .13);
+      --accent: #8d9cff;
+      --accent-2: #69dfc2;
+      --accent-soft: rgba(141, 156, 255, .13);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .25);
+      --radius: 22px;
+      --max-width: 1120px;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #edf1f8;
+      --text: #172033;
+      --muted: #5f6b80;
+      --line: rgba(35, 48, 75, .13);
+      --accent: #5267df;
+      --accent-2: #087e6b;
+      --accent-soft: rgba(82, 103, 223, .10);
+      --shadow: 0 24px 70px rgba(35, 48, 75, .10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(105, 223, 194, .08), transparent 29rem),
+        radial-gradient(ellipse at 8% 23%, rgba(141, 156, 255, .10), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    ::selection { background: var(--accent); color: #10131d; }
+    .container { width: min(var(--max-width), calc(100% - 48px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 1000;
+      padding: 10px 14px; background: var(--text); color: var(--bg); border-radius: 8px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Header and navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 760; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 37px; height: 37px; border-radius: 12px;
+      color: #10131d; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-size: .85rem; font-weight: 900;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: var(--muted); font-size: .88rem; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle, .menu-toggle {
+      display: grid; place-items: center; width: 42px; height: 42px;
+      color: var(--text); background: var(--surface); border: 1px solid var(--line);
+      border-radius: 13px; cursor: pointer; transition: transform .2s ease, border-color .2s ease;
+    }
+    .theme-toggle:hover, .menu-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .menu-toggle { display: none; }
+
+    /* Hero */
+    .hero { position: relative; display: grid; grid-template-columns: 1.13fr .87fr; gap: 56px; align-items: center; padding-block: 108px 100px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--accent-2);
+      font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1 { margin: 20px 0 18px; max-width: 760px; font-size: clamp(3rem, 7vw, 5.55rem); line-height: .99; letter-spacing: -.075em; font-weight: 790; }
+    .gradient-text { color: var(--accent); background: linear-gradient(105deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-copy { max-width: 610px; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.15rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 19px; border: 1px solid var(--line); border-radius: 13px;
+      font-size: .9rem; font-weight: 700; transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { color: #10131d; background: linear-gradient(110deg, var(--accent), var(--accent-2)); border-color: transparent; }
+    .button-secondary { background: var(--surface); color: var(--text); }
+    .hero-note { margin-top: 20px; color: var(--muted); font-size: .8rem; }
+
+    /* Original CSS artwork: no image assets or external dependencies. */
+    .visual { position: relative; min-height: 390px; display: grid; place-items: center; isolation: isolate; }
+    .orbit { position: absolute; width: min(100%, 390px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; transform: rotate(-22deg); }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid var(--line); border-radius: 50%; inset: 11%; }
+    .orbit::after { inset: 23%; }
+    .orbit-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 22px var(--accent-2); top: 16%; right: 15%; }
+    .code-panel {
+      position: relative; z-index: 2; width: min(100%, 340px); padding: 22px;
+      border: 1px solid var(--line); border-radius: 20px; background: color-mix(in srgb, var(--surface) 92%, transparent);
+      box-shadow: var(--shadow); transform: rotate(3deg);
+    }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .55; }
+    .panel-label { color: var(--muted); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+    .code-lines { display: grid; gap: 13px; padding-top: 20px; }
+    .code-line { height: 7px; border-radius: 9px; background: var(--surface-2); }
+    .code-line:nth-child(1) { width: 42%; background: var(--accent); }
+    .code-line:nth-child(2) { width: 83%; }
+    .code-line:nth-child(3) { width: 68%; margin-left: 12%; background: color-mix(in srgb, var(--accent-2) 55%, var(--surface-2)); }
+    .code-line:nth-child(4) { width: 91%; }
+    .code-line:nth-child(5) { width: 56%; margin-left: 12%; }
+    .floating-tag { position: absolute; z-index: 3; padding: 9px 13px; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; box-shadow: var(--shadow); font-size: .75rem; font-weight: 700; }
+    .tag-one { top: 13%; left: 0; }
+    .tag-two { right: -1%; bottom: 14%; color: var(--accent-2); }
+
+    /* Shared sections */
+    section.content-section { padding-block: 78px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .section-kicker { color: var(--accent-2); font-size: .72rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 8px 0 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.06em; }
+    .section-intro { max-width: 470px; margin: 0; color: var(--muted); font-size: .95rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .panel h3 { margin: 0 0 12px; font-size: 1.08rem; letter-spacing: -.025em; }
+    .panel p { margin: 0; color: var(--muted); }
+    .education-card { display: flex; align-items: flex-start; gap: 17px; }
+    .education-icon { flex: 0 0 46px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; color: var(--accent); background: var(--accent-soft); font-weight: 800; }
+    .education-card p + p { margin-top: 4px; font-size: .87rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .skill-card h3 { margin: 0 0 15px; font-size: .96rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: var(--surface-2); font-size: .78rem; }
+    .learning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .learning-item { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+    .learning-mark { flex: 0 0 9px; width: 9px; height: 9px; margin-top: 9px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 13px color-mix(in srgb, var(--accent-2) 45%, transparent); }
+    .learning-item strong { display: block; margin-bottom: 3px; font-size: .92rem; }
+    .learning-item span:last-child { color: var(--muted); font-size: .84rem; }
+    .project-card { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(130deg, var(--surface), var(--surface-2)); transition: transform .25s ease, border-color .25s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+    .project-type { color: var(--accent-2); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .project-card h3 { margin: 8px 0; font-size: 1.35rem; letter-spacing: -.035em; }
+    .project-card p { max-width: 690px; margin: 0; color: var(--muted); }
+    .project-status { padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+    .interest-list { display: flex; flex-wrap: wrap; gap: 11px; }
+    .interest-list span { padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font-size: .88rem; }
+    .goal-panel { position: relative; overflow: hidden; padding: 34px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: var(--radius); background: linear-gradient(115deg, var(--accent-soft), var(--surface)); }
+    .goal-panel::after { content: "</>"; position: absolute; right: 24px; bottom: -34px; color: var(--accent); opacity: .08; font-size: 8rem; font-weight: 900; letter-spacing: -.1em; }
+    .goal-panel p { position: relative; z-index: 1; max-width: 780px; margin: 0; color: var(--muted); font-size: 1.03rem; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .contact-panel p { max-width: 600px; margin: 8px 0 0; color: var(--muted); }
+    footer { padding-block: 26px; color: var(--muted); font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .back-top { color: var(--text); font-weight: 700; }
+
+    /* Entrance motion is subtle and disabled for reduced-motion users. */
+    .reveal { animation: rise-in .7s both; }
+    .delay-one { animation-delay: .12s; }
+    .delay-two { animation-delay: .24s; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 850px) {
+      .nav-links { gap: 15px; }
+      .hero { gap: 25px; padding-block: 82px 72px; }
+      .visual { min-height: 330px; }
+      .skill-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(var(--max-width), calc(100% - 36px)); }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: grid; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 16px 22px 20px;
+        flex-direction: column; align-items: stretch; gap: 0; background: var(--surface);
+        border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 4px; }
+      .hero { grid-template-columns: 1fr; padding-block: 70px 55px; }
+      .visual { min-height: 300px; margin-top: 4px; }
+      .orbit { width: 290px; }
+      .code-panel { width: min(82%, 310px); }
+      .tag-one { left: 5%; }
+      .tag-two { right: 4%; }
+      section.content-section { padding-block: 58px; }
+      .section-heading { display: block; }
+      .section-intro { margin-top: 14px; }
+      .about-grid, .learning-grid { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; gap: 17px; }
+      .project-status { justify-self: start; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="CSBS Student, home">
+        <span class="brand-mark" aria-hidden="true">CS</span>
+        <span>CSBS<span class="gradient-text">.</span></span>
+      </a>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Project</a>
+        <a href="#learning">Learning</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle colour theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" id="home">
+      <div class="hero-content reveal">
+        <span class="eyebrow">Engineering student · CSBS</span>
+        <h1>Learning to build<br>what comes <span class="gradient-text">next.</span></h1>
+        <p class="hero-copy">I’m a Computer Science and Business Systems (CSBS) engineering student building a foundation in programming, software development and data-driven technologies.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#about">A little about me</a>
+        </div>
+        <p class="hero-note">A student portfolio focused on learning, building and steady progress.</p>
+      </div>
+      <div class="visual reveal delay-one" aria-hidden="true">
+        <div class="orbit"><span class="orbit-dot"></span></div>
+        <span class="floating-tag tag-one">Curiosity → Code</span>
+        <span class="floating-tag tag-two">Learn · Build · Improve</span>
+        <div class="code-panel">
+          <div class="panel-top"><span class="window-dots"><i></i><i></i><i></i></span><span class="panel-label">learning.log</span></div>
+          <div class="code-lines"><span class="code-line"></span><span class="code-line"></span><span class="code-line"></span><span class="code-line"></span><span class="code-line"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">01 / Introduction</span><h2>About me</h2></div>
+          <p class="section-intro">A clear snapshot of my academic direction and the areas I’m exploring.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>My approach</h3>
+            <p>I’m developing my technical foundation through coursework, programming practice and independent exploration. I’m interested in understanding how software is designed and how data and intelligent systems can solve practical problems. I’m keeping this portfolio focused on genuine learning rather than overstating experience.</p>
+          </article>
+          <article class="panel" id="education">
+            <h3>Education</h3>
+            <div class="education-card">
+              <span class="education-icon" aria-hidden="true">学</span>
+              <div>
+                <strong>Computer Science and Business Systems</strong>
+                <p>Undergraduate engineering studies</p>
+                <p>Branch: CSBS</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">02 / Foundations</span><h2>Technical foundations</h2></div>
+          <p class="section-intro">Areas encountered through programming practice and engineering coursework—not a claim of professional-level expertise.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card">
+            <h3>Programming practice</h3>
+            <div class="chips"><span class="chip">C programming</span><span class="chip">Python</span></div>
+          </article>
+          <article class="skill-card">
+            <h3>Computer science topics</h3>
+            <div class="chips"><span class="chip">Data structures</span><span class="chip">Algorithms</span><span class="chip">Problem solving</span></div>
+          </article>
+          <article class="skill-card">
+            <h3>Exploration areas</h3>
+            <div class="chips"><span class="chip">Data science</span><span class="chip">AI / ML</span><span class="chip">Software development</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">03 / Selected work</span><h2>Projects</h2></div>
+          <p class="section-intro">The portfolio itself is the first project presented here. More project details can be added as work is completed.</p>
+        </div>
+        <article class="project-card">
+          <div>
+            <span class="project-type">Personal project · Web development</span>
+            <h3>Student Portfolio Website</h3>
+            <p>A responsive, single-page portfolio built with semantic HTML, embedded CSS and vanilla JavaScript. It includes a mobile navigation menu, accessible light/dark theme toggle, responsive layouts and reduced-motion support. This is an ongoing project and can be expanded as verified projects and achievements are added.</p>
+          </div>
+          <span class="project-status">In progress</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="learning">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">04 / Development</span><h2>Currently exploring</h2></div>
+          <p class="section-intro">Topics being explored as part of a broader computer science learning journey.</p>
+        </div>
+        <div class="learning-grid">
+          <div class="learning-item"><span class="learning-mark"></span><div><strong>Python and programming fundamentals</strong><span>Strengthening core concepts through practice.</span></div></div>
+          <div class="learning-item"><span class="learning-mark"></span><div><strong>Data science foundations</strong><span>Exploring data analysis, visualisation and the mathematics behind data work.</span></div></div>
+          <div class="learning-item"><span class="learning-mark"></span><div><strong>Artificial intelligence and machine learning</strong><span>Building familiarity with the concepts and tools behind intelligent systems.</span></div></div>
+          <div class="learning-item"><span class="learning-mark"></span><div><strong>Software engineering</strong><span>Developing programming, problem-solving and project-building habits.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="interests">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">05 / Curiosity</span><h2>Areas of interest</h2></div>
+        </div>
+        <div class="interest-list">
+          <span>Software development</span><span>Data science</span><span>Artificial intelligence</span><span>Machine learning</span><span>Algorithms and problem solving</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="goals">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">06 / Direction</span><h2>What I’m working towards</h2></div>
+        </div>
+        <div class="goal-panel">
+          <p>My current priority is to build strong fundamentals in programming, computer science and mathematics, then apply them through practical projects. I’m exploring software engineering, data science and AI/ML to make a well-informed career choice based on skills and real project experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">07 / Connect</span><h2>Contact</h2></div>
+        </div>
+        <div class="contact-panel">
+          <div><h3>Let’s connect as I learn and build.</h3><p>Public contact details and social profiles have not been provided yet. Add verified links here when you are ready to make them public.</p></div>
+          <span class="project-status">Contact links not supplied</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> CSBS Student. Built with HTML, CSS and JavaScript.</span>
+      <a class="back-top" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle: remembers the visitor's choice in this browser.
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      root.dataset.theme = savedTheme;
+    }
+
+    function updateThemeButton() {
+      const isLight = root.dataset.theme === "light";
+      themeButton.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+      themeIcon.innerHTML = isLight
+        ? '<path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path>'
+        : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+    }
+    updateThemeButton();
+
+    themeButton.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+      localStorage.setItem("portfolio-theme", root.dataset.theme);
+      updateThemeButton();
+    });
+
+    // Mobile navigation: close after a link is selected.
+    const menuButton = document.getElementById("menu-toggle");
+    const navigation = document.getElementById("primary-navigation");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+
+    // Keep the footer year current without requiring a build step.
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
